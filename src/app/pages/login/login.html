@@ -1,0 +1,29 @@
+<div id="login-page">
+    <div class="login-image">
+
+    </div>
+    
+    <main>
+        <div class="logo-easybank">
+            <img src="logo/Logo_sinfondo.png" alt="easybank logo">
+        </div>
+        <div class="form-container">
+            <form [formGroup]="loginForm" (ngSubmit)="submitLogin()">
+                <h1>Login</h1>
+                <input type="text" placeholder="Usercode" formControlName="usercode">
+                <input type="password" placeholder="Password" formControlName="password">
+                <button class="btn-submit" [disabled]="!loginForm.valid">
+                    Submit
+                </button>
+            </form>
+        </div>
+        <div class="to-register-container">
+            <p>
+                You don't have an account? <a routerLink="/register">Register here</a>.
+            </p>
+        </div>
+        <div class="to-home">
+            <a routerLink="/">Return to homepage</a>
+        </div>
+    </main>
+</div>

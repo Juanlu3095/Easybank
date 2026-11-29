@@ -208,6 +208,7 @@ div.contact-form p.contact-form-subtitle{
 
 input, textarea{
     margin: 1rem 0;
+    text-indent: 10px;
 }
 
 .name-input input, .surname-input input, .email-input input, .phone-input input{

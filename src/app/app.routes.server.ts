@@ -20,6 +20,14 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender
   },
   {
+    path: $localize`:@@login-route:login`,
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: $localize`:@@register-route:register`,
+    renderMode: RenderMode.Prerender
+  },
+  {
     path: $localize`:@@operationReceipt-route:dashboard/operation-receipt/:id`,
     renderMode: RenderMode.Client
   }

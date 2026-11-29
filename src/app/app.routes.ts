@@ -19,6 +19,18 @@ export const urlRoutes = [
         "es": "/politica-de-privacidad"
     },
     {
+        "en": "/privacy-policy",
+        "es": "/politica-de-privacidad"
+    },
+    {
+        "en": "/login",
+        "es": "/iniciar-sesion"
+    },
+    {
+        "en": "/register",
+        "es": "/registro"
+    },
+    {
         "en": "/dashboard/operation-receipt/:id",
         "es": "/dashboard/operation-receipt/:id"
     }
@@ -40,6 +52,14 @@ export const routes: Routes = [
     {
         path: $localize`:@@privacyPolicy-route:privacy-policy`,
         loadComponent: () => import('./pages/privacy-policy/privacy-policy').then((m) => m.PrivacyPolicy)
+    },
+    {
+        path: $localize`:@@login-route:login`,
+        loadComponent: () => import('./pages/login/login').then((m) => m.Login)
+    },
+    {
+        path: $localize`:@@register-route:register`,
+        loadComponent: () => import('./pages/register/register').then((m) => m.Register)
     },
     {
         path: $localize`:@@operationReceipt-route:dashboard/operation-receipt/:id`,
