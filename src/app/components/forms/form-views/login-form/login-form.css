@@ -1,0 +1,83 @@
+div.form-container form {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border: 2px solid;
+    border-color: var(--easybank-green);
+    border-radius: 5px;
+    gap: 1rem;
+    padding: 2rem;
+    width: 250px;
+    margin: auto;
+}
+    
+input{
+    margin: 0.5rem 0;
+    width: 98%;
+    height: 2rem;
+    background-color: #EBF4F2;
+    border: 5px;
+    border-radius: 0.5rem;
+    text-indent: 10px;
+}
+
+.input-error{
+    color: red;
+    font-size: var(--lengthSm3);
+    text-align: left;
+}
+    
+.btn-submit{
+    margin: auto;
+    width: 7rem;
+    color: white;
+    background-color: var(--easybank-green);
+    border: 1px solid;
+    border-color: var(--easybank-green);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+}
+
+.btn-submit:hover{
+    color: var(--easybank-green);
+    background-color: white;
+}
+
+/* TABLET */
+@media screen and (min-width: 768px){
+    div.form-container form {
+        width: 500px;
+    }
+
+    input{
+        font-size: var(--lengthMd1);
+    }
+
+    .btn-submit{
+        font-size: var(--lengthMd1);
+    }
+}
+
+/* DESKTOP */
+@media screen and (min-width: 1024px){
+    div.form-container form {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        border: 2px solid;
+        border-color: var(--easybank-green);
+        border-radius: 5px;
+        gap: 1rem;
+        padding: 2rem;
+        width: 400px;
+        margin: auto;
+    }
+    
+    input{
+        font-size: var(--lengthMd1);
+    }
+
+    .btn-submit{
+        font-size: var(--lengthMd1);
+    }
+}

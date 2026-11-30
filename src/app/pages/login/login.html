@@ -7,32 +7,10 @@
         <div class="logo-easybank">
             <img src="logo/Logo_sinfondo.png" alt="easybank logo">
         </div>
-        <div class="form-container">
-            <form [formGroup]="loginForm" (ngSubmit)="submitLogin()">
-                <h1>Login</h1>
-                <input type="text" placeholder="Usercode" formControlName="usercode">
-                <!-- Display errors: https://www.pluralsight.com/resources/blog/guides/how-to-display-validation-messages-using-angular -->
-                @if(loginForm.controls.usercode.hasError('usercode')){
-                    <div class="input-error">
-                        {{ loginForm.controls.usercode.getError('usercode') }}
-                    </div>
-                }
-                <input type="password" placeholder="Password" formControlName="password">
-                @if(loginForm.controls.password.hasError('required')){
-                    <div class="input-error">
-                        Password is required.
-                    </div>
-                }
-                @if(loginForm.controls.password.hasError('minlength')){
-                    <div class="input-error">
-                        Password must have 8 or more characters.
-                    </div>
-                }
-                <button class="btn-submit">
-                    Submit
-                </button>
-            </form>
-        </div>
+        
+        <!-- LOGIN FORM -->
+        <app-login-form></app-login-form>
+
         <div class="to-register-container">
             <p>
                 You don't have an account? <a routerLink="/register">Register here</a>.
