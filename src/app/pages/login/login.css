@@ -64,7 +64,7 @@ div.to-register-container a:hover, div.to-home a:hover{
     div.login-image{
         width: 50%;
         min-height: 100vh;
-        background-image: url("/img/login-image.webp");
+        background-image: url("/img/login&register-image.webp");
         background-size: cover;
         background-position: center;
     }

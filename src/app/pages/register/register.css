@@ -1,0 +1,86 @@
+/* MOBILE */
+/* LEFT SIDE */
+div.register-image{
+    width: 0%;
+}
+
+/* RIGHT SIDE */
+main{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h1{
+    font-size: var(--lengthLg1);
+    color: var(--easybank-green);
+}
+    
+div.logo-easybank{
+    text-align: center;
+}
+    
+div.logo-easybank img{
+    width: 80%;
+}
+
+/* Form */    
+div.to-login-container, div.to-home{
+    text-align: center;
+    margin: 1rem 0;
+}
+    
+div.to-login-container a, div.to-home a{
+    text-decoration: none;
+    color: var(--easybank-green);
+}
+
+div.to-login-container a:hover, div.to-home a:hover{
+    text-decoration:underline;
+}
+
+/* TABLET */
+@media screen and (min-width: 768px){
+    /* RIGHT SIDE */
+    div.logo-easybank img{
+        width: 50%;
+    }
+}
+
+/* DESKTOP */
+@media screen and (min-width: 1024px){
+
+    /* PAGE */
+    div#register-page{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+    
+    /* LEFT SIDE */
+    div.register-image{
+        width: 50%;
+        min-height: 100vh;
+        background-image: url("/img/login&register-image.webp");
+        background-size: cover;
+        background-position: center;
+    }
+    
+    /* RIGHT SIDE */
+    main{
+        width: 50%;
+    }
+    
+    h1{
+        font-size: var(--lengthLg1);
+        color: var(--easybank-green);
+    }
+    
+    div.logo-easybank img{
+        width: 40%;
+    }
+
+}

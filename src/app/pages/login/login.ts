@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { LoginForm } from '../../components/forms/form-views/login-form/login-form';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [LoginForm],
+  imports: [LoginForm, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
