@@ -11,6 +11,18 @@ body:has(.side_menu:checked){
   overflow: hidden;
 }
 
+@property --_w {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 100vw;
+}
+
+@property --_h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 100vh;
+}
+
 :root {
     --easybank-green: #197A69;
     --easybank-gray: #F7F7F7;
@@ -24,4 +36,10 @@ body:has(.side_menu:checked){
     --lengthLg2: 3rem; /* 48px */
     --lengthLg3: 4rem; /* 64px */
     --lengthLg4: 5rem; /* 80px */
+
+    /* https://dev.to/janeori/css-type-casting-to-numeric-tanatan2-scalars-582j */
+    /* https://css-tip.com/screen-dimension/ */
+    --w: tan(atan2(var(--_w),1px)); /* screen width  */
+    --h: tan(atan2(var(--_h),1px)); /* screen height */
+    /* The result is an integer without unit  */
 }

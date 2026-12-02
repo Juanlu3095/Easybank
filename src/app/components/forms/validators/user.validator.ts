@@ -42,7 +42,7 @@ export class UserValidator{
      */
     static validatePhone = (): ValidatorFn => {
         return (control: AbstractControl<string>): ValidationErrors | null => {
-            const regex = /^\d+$/
+            const regex = new RegExp("^(\\+34|0034|34)?[6789]\\d{8}$")
             const phone = control.value
             
             if(regex.test(phone)) {

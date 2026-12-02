@@ -16,18 +16,18 @@ export class RegisterForm {
   private formBuilder = inject(FormBuilder);
 
   registerForm = this.formBuilder.group({
-    name: ["", CommonValidator.validateStrictString()],
-    surname: ["", CommonValidator.validateStrictString()],
+    name: ["", Validators.compose([Validators.required, CommonValidator.validateStrictString()])],
+    surname: ["", Validators.compose([Validators.required, CommonValidator.validateStrictString()])],
     dni: ["", UserValidator.validateDni()],
-    email: ["", Validators.email],
-    phone: ["", UserValidator.validatePhone()],
-    password: ["", Validators.minLength(8)],
-    repeat_password: ["", Validators.compose([Validators.minLength(8), UserValidator.validateRepeatPassword()])]
+    email: ["", Validators.compose([Validators.required, Validators.email])],
+    phone: ["", Validators.compose([Validators.required, UserValidator.validatePhone()])],
+    password: ["", Validators.required],
+    repeat_password: ["", Validators.compose([Validators.required, UserValidator.validateRepeatPassword()])]
   })
 
   submitRegister(){
     if(this.registerForm.valid){
-      console.log("All ok!!")
+      console.log(this.registerForm.value)
     }
   }
 }
