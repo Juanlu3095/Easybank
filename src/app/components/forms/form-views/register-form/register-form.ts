@@ -21,9 +21,9 @@ export class RegisterForm {
     dni: ["", UserValidator.validateDni()],
     email: ["", Validators.compose([Validators.required, Validators.email])],
     phone: ["", Validators.compose([Validators.required, UserValidator.validatePhone()])],
-    password: ["", Validators.required],
-    repeat_password: ["", Validators.compose([Validators.required, UserValidator.validateRepeatPassword()])]
-  })
+    password: [""],
+    repeat_password: [""]
+  }, {validator: UserValidator.validateRepeatPassword})
 
   submitRegister(){
     if(this.registerForm.valid){

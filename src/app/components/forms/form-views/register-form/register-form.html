@@ -5,12 +5,12 @@
         <div class="form-group">
             <div class="input-and-error">
                 <input type="text" placeholder="Name" formControlName="name">
-                @if(registerForm.controls.name.hasError('strict_string_not_valid')){
+                @if(registerForm.controls['name'].hasError('strict_string_not_valid')){
                     <div class="input-error">
-                        {{ registerForm.controls.name.getError('strict_string_not_valid') }}
+                        {{ registerForm.controls['name'].getError('strict_string_not_valid') }}
                     </div>
                 }
-                @if(registerForm.controls.name.hasError('required')){
+                @if(registerForm.controls['name'].hasError('required')){
                     <div class="input-error">
                         Name is required.
                     </div>
@@ -19,12 +19,12 @@
     
             <div class="input-and-error">
                 <input type="text" placeholder="Surname" formControlName="surname">
-                @if(registerForm.controls.surname.hasError('strict_string_not_valid')){
+                @if(registerForm.controls['surname'].hasError('strict_string_not_valid')){
                     <div class="input-error">
-                        {{ registerForm.controls.surname.getError('strict_string_not_valid') }}
+                        {{ registerForm.controls['surname'].getError('strict_string_not_valid') }}
                     </div>
                 }
-                @if(registerForm.controls.surname.hasError('required')){
+                @if(registerForm.controls['surname'].hasError('required')){
                     <div class="input-error">
                         Surname is required.
                     </div>
@@ -35,35 +35,35 @@
         <div class="form-group">
             <div class="input-and-error">
                 <input type="text" placeholder="DNI/NIE" formControlName="dni">
-                @if(registerForm.controls.dni.hasError('dni_bad_format')){
+                @if(registerForm.controls['dni'].hasError('dni_bad_format')){
                     <div class="input-error">
-                        {{ registerForm.controls.dni.getError('dni_bad_format') }}
+                        {{ registerForm.controls['dni'].getError('dni_bad_format') }}
                     </div>
                 }
             </div>
     
             <div class="input-and-error">
                 <input type="text" placeholder="Phone number(format: +34...)" formControlName="phone">
-                @if(registerForm.controls.phone.hasError('required')){
+                @if(registerForm.controls['phone'].hasError('required')){
                     <div class="input-error">
                         Phone number is required.
                     </div>
                 }
-                @if(registerForm.controls.phone.hasError('phone_bad_format')){
+                @if(registerForm.controls['phone'].hasError('phone_bad_format')){
                     <div class="input-error">
-                        {{ registerForm.controls.phone.getError('phone_bad_format') }}
+                        {{ registerForm.controls['phone'].getError('phone_bad_format') }}
                     </div>
                 }
             </div>
         </div>
 
         <input type="email" placeholder="Email" formControlName="email">
-        @if(registerForm.controls.email.hasError('required')){
+        @if(registerForm.controls['email'].hasError('required')){
             <div class="input-error">
                 Email is required.
             </div>
         }
-        @if(registerForm.controls.email.hasError('email')){
+        @if(registerForm.controls['email'].hasError('email')){
             <div class="input-error">
                 Email format is not valid.
             </div>
@@ -72,7 +72,7 @@
         <div class="form-group">
             <div class="input-and-error">
                 <input type="password" placeholder="Password" formControlName="password">
-                @if(registerForm.controls.password.hasError('required')){
+                @if(registerForm.hasError('required_password')){
                     <div class="input-error">
                         Password is required.
                     </div>
@@ -80,14 +80,14 @@
             </div>
             <div class="input-and-error">
                 <input type="password" placeholder="Repeat password" formControlName="repeat_password">
-                @if(registerForm.controls.repeat_password.hasError('required')){
+                @if(registerForm.hasError('required_repeat_password')){
                     <div class="input-error">
                         Repeat password is required.
                     </div>
                 }
-                @if(registerForm.controls.repeat_password.hasError('repeat_password')){
+                @if(registerForm.hasError('repeat_password')){
                     <div class="input-error">
-                        {{ registerForm.controls.repeat_password.getError('repeat_password') }}
+                        {{ registerForm.getError('repeat_password') }}
                     </div>
                 }
             </div>

@@ -1,4 +1,4 @@
-import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
+import { AbstractControl, FormGroup, ValidationErrors, ValidatorFn } from "@angular/forms";
 
 export class UserValidator{
 
@@ -42,10 +42,16 @@ export class UserValidator{
      */
     static validatePhone = (): ValidatorFn => {
         return (control: AbstractControl<string>): ValidationErrors | null => {
-            const regex = new RegExp("^(\\+34|0034|34)?[6789]\\d{8}$")
+            // https://www.w3schools.com/js/js_regexp.asp
+            // https://www.freecodecamp.org/espanol/news/expresiones-regulares-regex-en-javascript-manual-para-principiantes/
+            // Literal always "+" at the begining -> ^[+]
+            // Only 0-9 chars -> [0-9]
+            // One or more numbers from 0-9 -> "+" between [0-9] and "$"
+            // The end of string -> "$"
+            const regex = /^[+][0-9]+$/
             const phone = control.value
             
-            if(regex.test(phone)) {
+            if(!phone.match(regex)) {
                 return {"phone_bad_format": "Phone number has no valid format."};
             }
 
@@ -53,17 +59,30 @@ export class UserValidator{
         }
     }
 
+    // https://v20.angular.dev/guide/forms/form-validation#cross-field-validation
+    // https://stackoverflow.com/questions/35474991/angular-2-form-validating-for-repeat-password
     /**
-     * Validates if password and repeat password are equal.
+     * It cross-validates if a FormGroup password and repeat_password inputs are equal.
+     * @param {AbstractControl} control Object to access properties from FormGroup class. It allows access to form data.
      * @returns Null if is valid. A js object with errors in case input is not valid.
      */
-    static validateRepeatPassword = (): ValidatorFn => {
-        return (control: AbstractControl<string>): ValidationErrors | null => {
-            
-            return {"repeat_password": "Both passwords must be equal."};
+    static validateRepeatPassword: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+        const password = control.get('password')?.value
+        const repeat_password = control.get('repeat_password')?.value
 
-            return null;
+        if(password === "" || password == null || password == undefined){
+            return {"required_password": "Password is required. "}
         }
+
+        if(repeat_password === "" || repeat_password == null || repeat_password == undefined){
+            return {"required_repeat_password": "Repeat password is required. "}
+        }
+
+        if (password != repeat_password) {
+            return {"repeat_password": "Both passwords are not equal."}
+        }
+
+        return null;
     }
 
     // https://v20.angular.dev/guide/forms/form-validation#validating-input-in-reactive-forms

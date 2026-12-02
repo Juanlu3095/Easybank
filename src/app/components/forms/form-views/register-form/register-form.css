@@ -71,6 +71,7 @@ input{
 /* DESKTOP max width 1200px */
 @media screen and (min-width: 1024px) and (max-width: 1200px){
     div.form-container form {
+        /* https://lenguajecss.com/css/funciones-css/funcion-calc/ */
         width: calc(500px - var(--_w)/15);
     }
 
