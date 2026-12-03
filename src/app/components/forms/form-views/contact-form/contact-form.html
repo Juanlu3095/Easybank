@@ -1,0 +1,43 @@
+<div class="contact-form">
+    <h2>Still have doubts?</h2>
+    <p class="contact-form-subtitle">Get in touch with us!</p>
+    <form (ngSubmit)="sendContactForm()">
+
+        <div class="name-surname">
+            <div class="name-input">
+                <label for="name">Name</label>
+                <br>
+                <!-- If ngModel is inside a form tag, input must have an name attribute -->
+                <input type="text" [(ngModel)]="name" name="name" placeholder="Enter your name">
+            </div>
+    
+            <div class="surname-input">
+                <label for="surname">Surname</label>
+                <br>
+                <input type="text" [(ngModel)]="surname" name="surname" placeholder="Enter your surname">
+            </div>
+        </div>
+
+        <div class="email-phone">
+            <div class="email-input">
+                <label for="email">Email</label>
+                <br>
+                <input type="email" [(ngModel)]="email" name="email" placeholder="Enter your email">
+            </div>
+    
+            <div class="phone-input">
+                <label for="phone">Phone</label>
+                <br>
+                <input type="text" [(ngModel)]="phone" name="phone" placeholder="Enter your phone">
+            </div>
+        </div>
+
+        <label for="message">Message</label>
+        <!-- Be careful, if textarea is not in only one line, angular hydration will have problems -->
+        <textarea [(ngModel)]="message" name="message" rows="10" placeholder="Ask your question..."></textarea>
+
+        <button type="submit" class="btn-submit">
+            Submit
+        </button>
+    </form>
+</div>

@@ -175,69 +175,8 @@ div.contact-image img{
     border-radius: 0.5rem 0 0 0.5rem;
 }
 
-/* Contact form */
-div.contact-form{
-    padding: 2rem 0;
-}
-
-div.contact-form h2{
-    font-size: var(--lengthLg1);
-    color: var(--easybank-green);
-    text-align: center;
-}
-
-div.contact-form p {
-    text-align: center;
-}
-
-div.contact-form p.contact-form-subtitle{
-    font-size: var(--lengthMd1);
-    margin: 2rem 0 3rem 0;
-}
-
-.contact-form form{
-    border: 2px solid;
-    border-color: var(--easybank-green);
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 2rem;
-    margin: 2rem;
-}
-
-input, textarea{
-    margin: 1rem 0;
-    text-indent: 10px;
-}
-
-.name-input input, .surname-input input, .email-input input, .phone-input input{
-    width: 98%;
-    height: 2rem;
-    background-color: #EBF4F2;
-    border: 5px;
-    border-radius: 0.5rem;
-}
-
-textarea{
-    border: 5px;
-    border-radius: 0.5rem;
-    background-color: #EBF4F2;
-}
-
-.btn-submit{
-    margin: auto;
-    width: 7rem;
-    color: white;
-    background-color: var(--easybank-green);
-    border: 1px solid;
-    border-color: var(--easybank-green);
-    border-radius: 10px;
-    padding: 0.5rem 1rem;
-}
-
 /* TABLET */
-@media screen and (min-width: 767px){
+@media screen and (min-width: 768px){
     /* HERO SECTION */
     #hero{
         display: flex;
@@ -314,22 +253,6 @@ textarea{
         font-size: var(--lengthMd1);
         color: white;
         margin: 1rem;
-    }
-
-    /* CONTACT */
-    .name-surname, .email-phone{
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        gap: 2rem;
-    }
-
-    .name-input, .surname-input, .email-input, .phone-input{
-        width: 50%;
-    }
-
-    p.contact-form-subtitle{
-        font-size: var(--lengthMd1) !important;
     }
 }
 
@@ -452,30 +375,8 @@ textarea{
     }
 
     /* Contact image */
-    div.contact-image, div.contact-form{
+    div.contact-image, div.contact-form-container{
         width: 50%;
         border-radius: 0.5rem;
-    }
-
-    /* Contact form */
-    div.contact-form h2{
-        font-size: var(--lengthLg2);
-    }
-
-    div.contact-form p.contact-form-subtitle{
-        font-size: var(--lengthMd1);
-        margin: 2rem 0 3rem 0;
-    }
-
-    .name-surname, .email-phone{
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        gap: 2rem;
-        margin: 0.5rem 0;
-    }
-
-    .name-input, .surname-input, .email-input, .phone-input{
-        width: 50%;
     }
 }    
