@@ -1,4 +1,4 @@
 export const environment = {
     env: "development",
-    apiEndPoint: "http://localhost:8080"
+    apiEndPoint: "http://localhost:8080/api"
 };

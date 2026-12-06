@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ContactData } from '../../../../contracts/forms/contact-data';
 import { FormsModule } from '@angular/forms';
+import { MessageService } from '../../../../services/api/message.service';
 
 @Component({
   selector: 'app-contact-form',
@@ -17,6 +18,8 @@ export class ContactForm {
   phone: string = "";
   message: string = "";
 
+  constructor(private messageService: MessageService){}
+
   sendContactForm(){
     const formData = new ContactData(
       this.name,
@@ -25,6 +28,13 @@ export class ContactForm {
       this.phone,
       this.message
     )
-    console.log(formData.getName())
+    this.messageService.sendMessage(formData).subscribe({
+      next: (response) => {
+        console.log(response)
+      },
+      error: (error) => {
+        console.error(error)
+      }
+    })
   }
 }

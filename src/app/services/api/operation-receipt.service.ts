@@ -17,6 +17,6 @@ export class OperationReceiptService {
        'responseType'  : 'blob' as 'json'        //This also worked
     };
 
-    return this.httpClient.get<Apiresponse<string>>(`${this.apiEndpoint}/api/operationreceipt/${id}`);
+    return this.httpClient.get<Apiresponse<string>>(`${this.apiEndpoint}/operationreceipt/${id}`);
   }
 }
