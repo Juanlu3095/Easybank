@@ -3,21 +3,24 @@
         <h1>Login</h1>
         <input type="text" placeholder="Usercode" formControlName="usercode">
         <!-- Display errors: https://www.pluralsight.com/resources/blog/guides/how-to-display-validation-messages-using-angular -->
-        @if(loginForm.controls.usercode.hasError('usercode')){
+        @if((loginForm.dirty || loginForm.touched) && loginForm.controls.usercode.hasError('usercode')){
            <div class="input-error">
                 {{ loginForm.controls.usercode.getError('usercode') }}
             </div>
         }
         <input type="password" placeholder="Password" formControlName="password">
-        @if(loginForm.controls.password.hasError('required')){
-            <div class="input-error">
-                Password is required.
-            </div>
-        }
-        @if(loginForm.controls.password.hasError('minlength')){
-            <div class="input-error">
-                Password must have 8 or more characters.
-            </div>
+        <!-- Only shows errors when user wrote in inputs -->
+        @if((loginForm.dirty || loginForm.touched)){
+            @if(loginForm.controls.password.hasError('required')){
+                <div class="input-error">
+                    Password is required.
+                </div>
+            }
+            @if(loginForm.controls.password.hasError('minlength')){
+                <div class="input-error">
+                    Password must have 8 or more characters.
+                </div>
+            }       
         }
         <button class="btn-submit">
             Submit
