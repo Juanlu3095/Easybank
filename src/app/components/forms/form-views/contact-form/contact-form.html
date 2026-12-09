@@ -8,13 +8,37 @@
                 <label for="name">Name</label>
                 <br>
                 <!-- If ngModel is inside a form tag, input must have an name attribute -->
-                <input type="text" [(ngModel)]="name" name="name" placeholder="Enter your name">
+                <input type="text" [(ngModel)]="name" #nameInput="ngModel" name="name" placeholder="Enter your name" strictString required>
+                @if(nameInput.dirty || nameInput.touched){
+                    @if(nameInput.hasError('required')){
+                        <div class="input-error">
+                            Name is required.
+                        </div>
+                    }
+                    @if(nameInput.hasError('strict_string_not_valid')){
+                        <div class="input-error">
+                            {{ nameInput.getError('strict_string_not_valid') }}
+                        </div>
+                    }
+                }
             </div>
     
             <div class="surname-input">
                 <label for="surname">Surname</label>
                 <br>
-                <input type="text" [(ngModel)]="surname" name="surname" placeholder="Enter your surname">
+                <input type="text" [(ngModel)]="surname" #surnameInput="ngModel" name="surname" placeholder="Enter your surname" strictString required>
+                @if(surnameInput.dirty || surnameInput.touched){
+                    @if(surnameInput.hasError('required')){
+                        <div class="input-error">
+                            Surname is required.
+                        </div>
+                    }
+                    @if(surnameInput.hasError('strict_string_not_valid')){
+                        <div class="input-error">
+                            {{ surnameInput.getError('strict_string_not_valid') }}
+                        </div>
+                    }
+                }
             </div>
         </div>
 
@@ -22,19 +46,45 @@
             <div class="email-input">
                 <label for="email">Email</label>
                 <br>
-                <input type="email" [(ngModel)]="email" name="email" placeholder="Enter your email">
+                <input type="email" [(ngModel)]="email" #emailInput="ngModel" name="email" placeholder="Enter your email" required email>
+                @if(emailInput.dirty || emailInput.touched){
+                    @if(emailInput.hasError('required')){
+                        <div class="input-error">
+                            Email is required.
+                        </div>
+                    }
+                    @if(emailInput.hasError('email')){
+                        <div class="input-error">
+                            Email has wrong format.
+                        </div>
+                    }
+                }
             </div>
     
             <div class="phone-input">
                 <label for="phone">Phone</label>
                 <br>
-                <input type="text" [(ngModel)]="phone" name="phone" placeholder="Enter your phone">
+                <input type="text" [(ngModel)]="phone" #phoneInput="ngModel" name="phone" placeholder="Enter your phone" phone>
+                @if(phoneInput.dirty || phoneInput.touched){
+                    @if(phoneInput.hasError('phone_bad_format')){
+                        <div class="input-error">
+                            {{ phoneInput.getError('phone_bad_format') }}
+                        </div>
+                    }
+                }
             </div>
         </div>
 
         <label for="message">Message</label>
         <!-- Be careful, if textarea is not in only one line, angular hydration will have problems -->
-        <textarea [(ngModel)]="message" name="message" rows="10" placeholder="Ask your question..."></textarea>
+        <textarea [(ngModel)]="message" #messageInput="ngModel" name="message" rows="10" placeholder="Ask your question..." required></textarea>
+        @if(messageInput.dirty || messageInput.touched){
+            @if(messageInput.hasError('required')){
+                <div class="input-error">
+                    Message is required.
+                </div>
+            }
+        }
 
         <button type="submit" class="btn-submit">
             Submit

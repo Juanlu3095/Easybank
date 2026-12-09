@@ -23,7 +23,7 @@ export class ContactData {
       return this.name;
     }
 
-    public getSurame(){
+    public getSurname(){
       return this.surname;
     }
 

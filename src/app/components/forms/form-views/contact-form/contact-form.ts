@@ -2,10 +2,12 @@ import { Component } from '@angular/core';
 import { ContactData } from '../../../../contracts/forms/contact-data';
 import { FormsModule } from '@angular/forms';
 import { MessageService } from '../../../../services/api/message.service';
+import { StrictStringValidator } from '../../validators/strictString.validator';
+import { PhoneValidator } from '../../validators/phone.validator';
 
 @Component({
   selector: 'app-contact-form',
-  imports: [FormsModule],
+  imports: [FormsModule, StrictStringValidator, PhoneValidator],
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.css',
 })
