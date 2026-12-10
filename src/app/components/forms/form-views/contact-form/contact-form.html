@@ -23,6 +23,11 @@
                             {{ nameInput.getError('strict_string_not_valid') }}
                         </div>
                     }
+                    @if(nameError()){
+                        <div class="input-error">
+                            {{ nameError() }}
+                        </div>
+                    }
                 }
             </div>
 
@@ -40,6 +45,11 @@
                     @if(surnameInput.hasError('strict_string_not_valid')){
                         <div class="input-error">
                             {{ surnameInput.getError('strict_string_not_valid') }}
+                        </div>
+                    }
+                    @if(surnameError()){
+                        <div class="input-error">
+                            {{ surnameError() }}
                         </div>
                     }
                 }
@@ -63,6 +73,11 @@
                             Email has wrong format.
                         </div>
                     }
+                    @if(emailError()){
+                        <div class="input-error">
+                            {{ emailError() }}
+                        </div>
+                    }
                 }
             </div>
 
@@ -75,6 +90,11 @@
                     @if(phoneInput.hasError('phone_bad_format')){
                         <div class="input-error">
                             {{ phoneInput.getError('phone_bad_format') }}
+                        </div>
+                    }
+                    @if(phoneError()){
+                        <div class="input-error">
+                            {{ phoneError() }}
                         </div>
                     }
                 }
@@ -91,9 +111,14 @@
                     Message is required.
                 </div>
             }
+            @if(messageError()){
+                <div class="input-error">
+                    {{ messageError() }}
+                </div>
+            }
         }
 
-        <button type="submit" class="btn-submit">
+        <button type="submit" class="btn-submit" [disabled]="!contactFormHtml.form.valid">
             Submit
         </button>
         @if(formSubmitted()){

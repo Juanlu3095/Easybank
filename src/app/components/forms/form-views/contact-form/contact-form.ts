@@ -4,6 +4,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { MessageService } from '../../../../services/api/message.service';
 import { StrictStringValidator } from '../../validators/strictString.validator';
 import { PhoneValidator } from '../../validators/phone.validator';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-contact-form',
@@ -23,6 +24,12 @@ export class ContactForm {
   // Not using signals don't update view when having provideZonelessChangeDetection (No zone.js) in app.config.ts
   formSubmitted = signal(false);
   submitError = signal(false)
+  // Errors from backend
+  nameError = signal("")
+  surnameError = signal("")
+  emailError = signal("")
+  phoneError = signal("")
+  messageError = signal("")
 
   constructor(private messageService: MessageService){
     this.formSubmitted.set(false)
@@ -41,10 +48,19 @@ export class ContactForm {
       )
       this.messageService.sendMessage(formData).subscribe({
         next: (response) => {
+          this.submitError.set(false) // Need to put this to show only success message
           this.formSubmitted.set(true);
         },
-        error: (error) => {
+        error: (error: HttpErrorResponse) => {
+          this.formSubmitted.set(false)
           this.submitError.set(true);
+          if (error.status === 422){
+            this.nameError.set(error.error.errors.name)
+            this.surnameError.set(error.error.errors.surname)
+            this.emailError.set(error.error.errors.email)
+            this.phoneError.set(error.error.errors.phone)
+            this.messageError.set(error.error.errors.message)
+          }
         }
       })
     }

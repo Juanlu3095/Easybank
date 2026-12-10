@@ -37,7 +37,7 @@ and also mark it with @Directive:
 })
 export class StrictStringValidator implements Validator{
     validate(control: AbstractControl<string>): ValidationErrors | null {
-    
+        ...
     }
 }
 ```
@@ -171,3 +171,5 @@ submitLogin(){
     }
 }
 ```
+
+For more information visit Angular guide: https://v20.angular.dev/guide/forms/
