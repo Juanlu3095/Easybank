@@ -17,6 +17,14 @@ div.contact-form p.contact-form-subtitle{
     margin: 2rem 0 3rem 0;
 }
 
+div.formSubmittedSuccess p{
+    color: var(--easybank-green);
+}
+
+div.formSubmittedError p{
+    color: red;
+}
+
 .contact-form form{
     border: 2px solid;
     border-color: var(--easybank-green);

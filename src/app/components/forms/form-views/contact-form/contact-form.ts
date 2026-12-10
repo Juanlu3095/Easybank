@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ContactData } from '../../../../contracts/forms/contact-data';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { MessageService } from '../../../../services/api/message.service';
 import { StrictStringValidator } from '../../validators/strictString.validator';
 import { PhoneValidator } from '../../validators/phone.validator';
@@ -19,24 +19,34 @@ export class ContactForm {
   email: string = "";
   phone: string = "";
   message: string = "";
+  // Used to show form or message of submit success. We need signals to update html.
+  // Not using signals don't update view when having provideZonelessChangeDetection (No zone.js) in app.config.ts
+  formSubmitted = signal(false);
+  submitError = signal(false)
 
-  constructor(private messageService: MessageService){}
+  constructor(private messageService: MessageService){
+    this.formSubmitted.set(false)
+    this.submitError.set(false)
+  }
 
-  sendContactForm(){
-    const formData = new ContactData(
-      this.name,
-      this.surname,
-      this.email,
-      this.phone,
-      this.message
-    )
-    this.messageService.sendMessage(formData).subscribe({
-      next: (response) => {
-        console.log(response)
-      },
-      error: (error) => {
-        console.error(error)
-      }
-    })
+  // https://stackoverflow.com/questions/52315793/angular-template-driven-form-on-submit-validation
+  sendContactForm(contactFormHtml: NgForm){
+    if(contactFormHtml.valid){
+      const formData = new ContactData(
+        this.name,
+        this.surname,
+        this.email,
+        this.phone,
+        this.message
+      )
+      this.messageService.sendMessage(formData).subscribe({
+        next: (response) => {
+          this.formSubmitted.set(true);
+        },
+        error: (error) => {
+          this.submitError.set(true);
+        }
+      })
+    }
   }
 }

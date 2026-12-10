@@ -1,14 +1,17 @@
 <div class="contact-form">
     <h2>Still have doubts?</h2>
     <p class="contact-form-subtitle">Get in touch with us!</p>
-    <form (ngSubmit)="sendContactForm()">
+    <!-- ngForm allows access to form status -->
+    <!-- https://v20.angular.dev/guide/forms/template-driven-forms#access-the-overall-form-status -->
+    <form (ngSubmit)="sendContactForm(contactFormHtml)" #contactFormHtml="ngForm">
 
         <div class="name-surname">
             <div class="name-input">
                 <label for="name">Name</label>
                 <br>
                 <!-- If ngModel is inside a form tag, input must have an name attribute -->
-                <input type="text" [(ngModel)]="name" #nameInput="ngModel" name="name" placeholder="Enter your name" strictString required>
+                <input type="text" [(ngModel)]="name" #nameInput="ngModel" name="name" placeholder="Enter your name"
+                    strictString required>
                 @if(nameInput.dirty || nameInput.touched){
                     @if(nameInput.hasError('required')){
                         <div class="input-error">
@@ -22,11 +25,12 @@
                     }
                 }
             </div>
-    
+
             <div class="surname-input">
                 <label for="surname">Surname</label>
                 <br>
-                <input type="text" [(ngModel)]="surname" #surnameInput="ngModel" name="surname" placeholder="Enter your surname" strictString required>
+                <input type="text" [(ngModel)]="surname" #surnameInput="ngModel" name="surname"
+                    placeholder="Enter your surname" strictString required>
                 @if(surnameInput.dirty || surnameInput.touched){
                     @if(surnameInput.hasError('required')){
                         <div class="input-error">
@@ -46,7 +50,8 @@
             <div class="email-input">
                 <label for="email">Email</label>
                 <br>
-                <input type="email" [(ngModel)]="email" #emailInput="ngModel" name="email" placeholder="Enter your email" required email>
+                <input type="email" [(ngModel)]="email" #emailInput="ngModel" name="email"
+                    placeholder="Enter your email" required email>
                 @if(emailInput.dirty || emailInput.touched){
                     @if(emailInput.hasError('required')){
                         <div class="input-error">
@@ -60,11 +65,12 @@
                     }
                 }
             </div>
-    
+
             <div class="phone-input">
                 <label for="phone">Phone</label>
                 <br>
-                <input type="text" [(ngModel)]="phone" #phoneInput="ngModel" name="phone" placeholder="Enter your phone" phone>
+                <input type="text" [(ngModel)]="phone" #phoneInput="ngModel" name="phone" placeholder="Enter your phone"
+                    phone>
                 @if(phoneInput.dirty || phoneInput.touched){
                     @if(phoneInput.hasError('phone_bad_format')){
                         <div class="input-error">
@@ -77,7 +83,8 @@
 
         <label for="message">Message</label>
         <!-- Be careful, if textarea is not in only one line, angular hydration will have problems -->
-        <textarea [(ngModel)]="message" #messageInput="ngModel" name="message" rows="10" placeholder="Ask your question..." required></textarea>
+        <textarea [(ngModel)]="message" #messageInput="ngModel" name="message" rows="10"
+            placeholder="Ask your question..." required></textarea>
         @if(messageInput.dirty || messageInput.touched){
             @if(messageInput.hasError('required')){
                 <div class="input-error">
@@ -89,5 +96,16 @@
         <button type="submit" class="btn-submit">
             Submit
         </button>
+        @if(formSubmitted()){
+            <div class="formSubmittedSuccess">
+                <p>Form submitted successfully!</p>
+            </div>
+        }
+        @if(submitError()){
+            <div class="formSubmittedError">
+                <p>An error has ocurred when submitting your message.</p>
+            </div>
+        }
     </form>
+
 </div>
