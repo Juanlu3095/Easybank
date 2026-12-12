@@ -1,6 +1,5 @@
 import { Directive, forwardRef } from "@angular/core";
 import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from "@angular/forms";
-import { StrictStringValidator } from "./strictString.validator";
 
 @Directive({
   selector: '[phone]',

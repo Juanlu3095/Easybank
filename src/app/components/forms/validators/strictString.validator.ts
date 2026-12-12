@@ -16,11 +16,11 @@ import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from "@an
 // Validator for strings in template driven forms
 export class StrictStringValidator implements Validator{
     /**
-     * Validates if a String has no spaces and other special characters.
+     * Validates if a String has no special characters.
      * @returns Null if is valid. A js object with errors in case input is not valid.
      */
     validate(control: AbstractControl<string>): ValidationErrors | null {
-        const validChars = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZabcdefghijklmnñopqrstuvwxyz";
+        const validChars = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZabcdefghijklmnñopqrstuvwxyz ";
         // If any char in control value is not included in validChars, it is not valid value
         for (let i=0; i < control.value?.length; i++){
             if(!validChars.includes(control.value.charAt(i))){
