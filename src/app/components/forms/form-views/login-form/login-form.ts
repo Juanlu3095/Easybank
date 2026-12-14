@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserValidator } from '../../validators/user.validator';
+import { AuthService } from '../../../../services/api/auth.service';
+import { LoginData } from '../../../../contracts/forms/login-data';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-form',
@@ -12,14 +16,47 @@ export class LoginForm {
   // https://v20.angular.dev/guide/forms/reactive-forms
   loginForm = new FormGroup({
     // Usercode has always 10 chars and only letters and numbers
-    usercode: new FormControl("", UserValidator.validateUsercode()),
+    usercode: new FormControl("", {nonNullable: true, validators: UserValidator.validateUsercode()}),
     // Password must have at least 8 chars
-    password: new FormControl("", Validators.compose([Validators.required, Validators.minLength(8)]))
+    password: new FormControl("",  {nonNullable: true, validators: [Validators.required, Validators.minLength(8)]})
   })
 
+  constructor(private authService: AuthService, private router: Router){}
+
+  /**
+  * Sends login form data to backend. If success, saves data in session storage and redirects
+  * to client or admin dashboard. If not, shows error message.
+  */
   submitLogin(){
     if(this.loginForm.valid) {
-      console.log(this.loginForm.value)
+      const formData = this.loginForm.getRawValue();
+      const loginData = new LoginData(formData.usercode, formData.password);
+      this.authService.login(loginData).subscribe({
+        next: (response) => {
+          // Cookie with JWT is created with API automatically
+          // Add data from API to Session storage
+          sessionStorage.setItem("_easy_user", JSON.stringify(response.data))
+          // Send to dashboard, for admin or client
+          if(response.data.isEnabled && !response.data.isAccountLocked){
+            switch(response.data.role){
+              case(UserRole.ADMIN):
+                this.router.navigateByUrl("/admin/dashboard");
+                break;
+              default:
+                this.router.navigateByUrl("/client/dashboard");
+            }
+            // Error if account is not enabled or is locked
+
+          }
+        },
+        error: (error: HttpErrorResponse) => {
+          if(error.status === 401) {
+            // Show credentials no valid message in frontend
+
+          }
+          console.error(error)
+        }
+      })
     }
   }
 }
