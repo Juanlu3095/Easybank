@@ -8,6 +8,11 @@
                 {{ loginForm.controls.usercode.getError('usercode') }}
             </div>
         }
+        @if(usercodeError()){
+            <div class="input-error">
+                {{ usercodeError() }}
+            </div>
+        }
         <input type="password" placeholder="Password" formControlName="password">
         <!-- Only shows errors when user wrote in inputs -->
         @if((loginForm.dirty || loginForm.touched)){
@@ -22,8 +27,27 @@
                 </div>
             }       
         }
+        @if(passwordError()){
+            <div class="input-error">
+                {{ passwordError() }}
+            </div>
+        }
         <button class="btn-submit">
             Submit
         </button>
+        @if(awaitingResponse()){
+            <div class="awaitingResponse">
+                <p>
+                    Just a moment...
+                    <img src="icon/loading.gif">
+                </p>
+            </div>
+        }
+        <!-- If we don't put @if, it will create a space here -->
+        @if(errors()){
+            <div class="submit-error">
+                <p>{{ errors() }}</p>
+            </div>
+        }
     </form>
 </div>

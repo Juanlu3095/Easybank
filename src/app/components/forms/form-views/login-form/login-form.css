@@ -43,6 +43,19 @@ input{
     background-color: white;
 }
 
+div.awaitingResponse{
+    margin: auto;
+}
+
+div.awaitingResponse img{
+    width: 25px;
+}
+
+div.submit-error p{
+    color: red;
+    font-size: var(--lengthSm3);
+}
+
 /* TABLET */
 @media screen and (min-width: 768px){
     div.form-container form {

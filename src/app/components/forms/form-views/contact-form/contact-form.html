@@ -131,6 +131,14 @@
                 <p>An error has ocurred when submitting your message.</p>
             </div>
         }
+        @if(awaitingResponse()){
+            <div class="awaitingResponse">
+                <p>
+                    Just a moment...
+                    <img src="icon/loading.gif">
+                </p>
+            </div>
+        }
     </form>
 
 </div>

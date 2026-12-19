@@ -25,6 +25,14 @@ div.formSubmittedError p{
     color: red;
 }
 
+div.awaitingResponse{
+    margin: auto;
+}
+
+div.awaitingResponse img{
+    width: 25px;
+}
+
 .contact-form form{
     border: 2px solid;
     border-color: var(--easybank-green);

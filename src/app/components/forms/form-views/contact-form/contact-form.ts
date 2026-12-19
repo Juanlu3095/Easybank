@@ -24,6 +24,7 @@ export class ContactForm {
   // Not using signals don't update view when having provideZonelessChangeDetection (No zone.js) in app.config.ts
   formSubmitted = signal(false);
   submitError = signal(false)
+  awaitingResponse = signal(false)
   // Errors from backend
   nameError = signal("")
   surnameError = signal("")
@@ -39,6 +40,7 @@ export class ContactForm {
   // https://stackoverflow.com/questions/52315793/angular-template-driven-form-on-submit-validation
   sendContactForm(contactFormHtml: NgForm){
     if(contactFormHtml.valid){
+      this.awaitingResponse.set(true)
       const formData = new ContactData(
         this.name,
         this.surname,
@@ -48,6 +50,7 @@ export class ContactForm {
       )
       this.messageService.sendMessage(formData).subscribe({
         next: (response) => {
+          this.awaitingResponse.set(false)
           this.submitError.set(false) // Need to put this to show only success message
           this.formSubmitted.set(true);
         },
