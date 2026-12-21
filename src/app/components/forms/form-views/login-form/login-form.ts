@@ -33,7 +33,7 @@ export class LoginForm {
   * to client or admin dashboard. If not, shows error message.
   */
   submitLogin(){
-    
+    if(this.loginForm.valid){
       this.awaitingResponse.set(true)
       const formData = this.loginForm.getRawValue();
       const loginData = new LoginData(formData.usercode, formData.password);
@@ -73,6 +73,6 @@ export class LoginForm {
           }
         }
       })
-    
+    }
   }
 }

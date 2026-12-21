@@ -44,6 +44,22 @@ input{
     background-color: white;
 }
 
+div.awaitingResponse{
+    margin: auto;
+}
+
+div.awaitingResponse img{
+    width: 25px;
+}
+
+div.submitSuccessful{
+    color: var(--easybank-green);
+}
+
+div.global-error{
+    color: red;
+}
+
 /* TABLET */
 @media screen and (min-width: 768px){
     div.form-container form {

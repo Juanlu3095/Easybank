@@ -1,9 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, Signal, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonValidator } from '../../validators/common.validator';
 import { UserValidator } from '../../validators/user.validator';
 import { RegisterData } from '../../../../contracts/forms/register-data';
 import { AuthService } from '../../../../services/api/auth.service';
+import { RegisterErrors } from '../../../../contracts/forms/errors/register.errors';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-register-form',
@@ -17,7 +19,19 @@ export class RegisterForm {
   // https://medium.com/@bbcpatra/angular-formbuilder-5c7be3033863
   private formBuilder = inject(NonNullableFormBuilder); // Same as FormBuilder but all controls are non-nullable
   private authService = inject(AuthService);
-  private awaitingResponse = signal(false);
+  awaitingResponse = signal(false);
+  submitSuccessful = signal(false);
+  // Writable signal: https://v20.angular.dev/guide/signals
+  public errors: Signal<RegisterErrors> = signal({
+    name: "",
+    surname: "",
+    dni: "",
+    email: "",
+    phone: "",
+    password: "",
+    repeatPassword: ""
+  })
+  public globalError = signal("")
 
   // formBuilder.group deprecated: https://stackoverflow.com/questions/65155217/formbuilder-group-is-deprecated
   registerForm = this.formBuilder.group({
@@ -36,8 +50,7 @@ export class RegisterForm {
   // https://blog.ninja-squad.com/2022/04/21/strictly-typed-forms-angular
   submitRegister(){
     if(this.registerForm.valid){
-      // It allows to open modal to indicate we are awaiting a response from API.
-      this.awaitingResponse.set(true);
+      this.awaitingResponse.set(true); // It allows to show loading gif to indicate we are awaiting a response from API.
       // getRawValue allows to show value even if input is disabled in HTML or Typescript
       const formData = this.registerForm.getRawValue()
       const registerData = new RegisterData(
@@ -54,13 +67,27 @@ export class RegisterForm {
           // Close modal showing we are awaiting for API response
           this.awaitingResponse.set(false);
           // Show successful register message
-
+          this.submitSuccessful.set(true);
           // Empty form
           this.registerForm.reset();
         },
-        error: (error) => {
-          console.error(error)
-          // Show error
+        error: (error: HttpErrorResponse) => {
+          this.awaitingResponse.set(false)
+          if(error.status === 422){
+            // Show error
+            const errors: RegisterErrors = error.error.errors
+            this.errors = signal({
+              name: errors.name ?? "",
+              surname: errors.surname ?? "",
+              dni: errors.dni ?? "",
+              email: errors.email ?? "",
+              phone: errors.phone ?? "",
+              password: errors.password ?? "",
+              repeatPassword: errors.repeatPassword ?? ""
+            })
+          } else {
+            this.globalError.set(error.error.detail)
+          }
         }
       })
     }

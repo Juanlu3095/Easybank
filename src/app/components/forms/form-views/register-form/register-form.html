@@ -17,6 +17,11 @@
                             Name is required.
                         </div>
                     }
+                    @if(errors().name){
+                        <div class="input-error">
+                            {{ errors().name }}
+                        </div>
+                    }
                 }
             </div>
     
@@ -33,6 +38,11 @@
                             Surname is required.
                         </div>
                     }
+                    @if(errors().surname){
+                        <div class="input-error">
+                            {{ errors().surname }}
+                        </div>
+                    }
                 }
             </div>
         </div>
@@ -40,10 +50,17 @@
         <div class="form-group">
             <div class="input-and-error">
                 <input type="text" placeholder="DNI/NIE" formControlName="dni">
-                @if((registerForm.dirty || registerForm.touched) && registerForm.controls['dni'].hasError('dni_bad_format')){
-                    <div class="input-error">
-                        {{ registerForm.controls['dni'].getError('dni_bad_format') }}
-                    </div>
+                @if((registerForm.dirty || registerForm.touched)){
+                    @if(registerForm.controls['dni'].hasError('dni_bad_format')){
+                        <div class="input-error">
+                            {{ registerForm.controls['dni'].getError('dni_bad_format') }}
+                        </div>
+                    }
+                    @if(errors().dni){
+                        <div class="input-error">
+                            {{ errors().dni }}
+                        </div>
+                    }
                 }
             </div>
     
@@ -58,6 +75,11 @@
                     @if(registerForm.controls['phone'].hasError('phone_bad_format')){
                         <div class="input-error">
                             {{ registerForm.controls['phone'].getError('phone_bad_format') }}
+                        </div>
+                    }
+                    @if(errors().phone){
+                        <div class="input-error">
+                            {{ errors().phone }}
                         </div>
                     }
                 }
@@ -75,16 +97,28 @@
                 <div class="input-error">
                     Email format is not valid.
                 </div>
-            }       
+            }
+            @if(errors().email){
+                <div class="input-error">
+                    {{ errors().email }}
+                </div>
+            }
         }
         
         <div class="form-group">
             <div class="input-and-error">
                 <input type="password" placeholder="Password" formControlName="password">
-                @if((registerForm.dirty || registerForm.touched) && registerForm.hasError('required_password')){
-                    <div class="input-error">
-                        Password is required.
-                    </div>
+                @if((registerForm.dirty || registerForm.touched)){
+                    @if(registerForm.hasError('required_password')){
+                        <div class="input-error">
+                            Password is required.
+                        </div>
+                    }
+                    @if(errors().password){
+                        <div class="input-error">
+                            {{ errors().password }}
+                        </div>
+                    }
                 }
             </div>
             <div class="input-and-error">
@@ -100,6 +134,11 @@
                             {{ registerForm.getError('repeat_password') }}
                         </div>
                     }
+                    @if(errors().repeatPassword){
+                        <div class="input-error">
+                            {{ errors().repeatPassword }}
+                        </div>
+                    }
                 }
             </div>
         </div>
@@ -107,5 +146,27 @@
         <button class="btn-submit" aria-label="send data for login">
             Submit
         </button>
+        @if(awaitingResponse()){
+            <div class="awaitingResponse">
+                <p>
+                    Just a moment...
+                    <img src="icon/loading.gif">
+                </p>
+            </div>
+        }
+        @if(submitSuccessful()){
+            <div class="submitSuccessful">
+                <p>
+                    Register successful. Please, check your email.
+                </p>
+            </div>
+        }
+        @if(globalError()){
+            <div class="global-error">
+                <p>
+                    {{ globalError() }}
+                </p>
+            </div>
+        }
     </form>
 </div>

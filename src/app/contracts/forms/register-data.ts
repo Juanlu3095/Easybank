@@ -5,7 +5,7 @@ export class RegisterData{
     private phone: string;
     private dni: string;
     private password: string;
-    private repeat_password: string;
+    private repeatPassword: string;
 
     constructor(
         name: string,
@@ -22,7 +22,7 @@ export class RegisterData{
         this.phone = phone;
         this.dni = dni;
         this.password = password;
-        this.repeat_password = repeat_password;
+        this.repeatPassword = repeat_password;
     }
 
     public getName(){
@@ -50,6 +50,6 @@ export class RegisterData{
     }
 
     public getRepeatPassword(){
-        return this.repeat_password;
+        return this.repeatPassword;
     }
 }
