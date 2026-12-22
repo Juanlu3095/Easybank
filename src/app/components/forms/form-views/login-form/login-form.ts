@@ -5,6 +5,7 @@ import { AuthService } from '../../../../services/api/auth.service';
 import { LoginData } from '../../../../contracts/forms/login-data';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { UserRole } from '../../../../contracts/common/userRole';
 
 @Component({
   selector: 'app-login-form',
@@ -63,7 +64,7 @@ export class LoginForm {
         error: (error: HttpErrorResponse) => {
           this.awaitingResponse.set(false)
           if(error.status === 401 || error.status === 404) {
-            // Show credentials no valid message in frontend
+            // Show credentials not valid message in frontend
             this.errors.set("Email or password are incorrect.")
           } else if (error.status === 422){
             this.usercodeError.set(error.error.errors.usercode)
