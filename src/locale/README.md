@@ -61,7 +61,17 @@ You can also translate routes url in app.routes.ts using $localize:
 }
 ```
 
-where "@@legalNotice" indicates the text id to translate and "legal-notice" is the actual url. You must do the same en app.routes.server.ts:
+```xlf
+<trans-unit id="legalNotice-route" datatype="html">
+  <source>legal-notice</source>
+  <target>aviso-legal</target>
+  .
+  .
+  .
+</trans-unit>
+```
+
+where "@@legalNotice-route" indicates the id of the text to translate and "legal-notice" is the actual url. You must do the same en app.routes.server.ts:
 
 ```typescript
 {

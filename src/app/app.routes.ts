@@ -1,7 +1,12 @@
 import { Routes } from '@angular/router';
+import { hasRoleGuard } from './guards/has-role-guard';
+import { UserRole } from './contracts/common/userRole';
 
 // https://stackoverflow.com/questions/43904085/angular-routing-is-it-possible-to-use-different-path-strings-for-different-la
 export const urlRoutes = [
+    
+    // PUBLIC ROUTES
+
     {
         "en": "/",
         "es": "/"
@@ -30,13 +35,21 @@ export const urlRoutes = [
         "en": "/register",
         "es": "/registro"
     },
+    
+    // DASHBOARD CLIENT
+
     {
         "en": "/dashboard/operation-receipt/:id",
         "es": "/dashboard/operation-receipt/:id"
     }
+
+    // DASHBOARD ADMIN
 ]
 
 export const routes: Routes = [
+
+    // PUBLIC ROUTES
+
     {
         path: '',
         loadComponent: () => import('./pages/home/home').then((m) => m.Home)
@@ -61,8 +74,42 @@ export const routes: Routes = [
         path: $localize`:@@register-route:register`,
         loadComponent: () => import('./pages/register/register').then((m) => m.Register)
     },
+
+    // DASHBOARD CLIENT
+
     {
-        path: $localize`:@@operationReceipt-route:dashboard/operation-receipt/:id`,
-        loadComponent: () => import('./pages/dashboard/client/operation-receipt-pdf/operation-receipt-pdf').then((m) => m.OperationReceiptPdf)
-    }
+        path: $localize`:@@dc-home-route:client/dashboard`,
+        loadComponent: () => import('./components/dashboard-client/dashboard-client').then((m) => m.DashboardClient), // Change this component for aside menu
+        canActivateChild: [hasRoleGuard],
+        data: {
+            allowedRole: UserRole.CLIENT
+        },
+        children: [
+            {
+                path: "",
+                loadComponent: () => import('./pages/dashboard/client/dc-home/dc-home').then((m) => m.DcHome)
+            },
+            {
+                path: $localize`:@@operationReceipt-route:operation-receipt/:id`,
+                loadComponent: () => import('./pages/dashboard/client/operation-receipt-pdf/operation-receipt-pdf').then((m) => m.OperationReceiptPdf)
+            }
+        ]
+    },
+    
+    // DASHBOARD ADMIN
+
+    {
+        path: $localize`:@@da-home-route:admin/dashboard`,
+        loadComponent: () => import('./components/dashboard-admin/dashboard-admin').then((m) => m.DashboardAdmin), // Change this component for aside menu
+        canActivateChild: [hasRoleGuard],
+        data: {
+            allowedRole: UserRole.ADMIN
+        },
+        children: [
+            {
+                path: "",
+                loadComponent: () => import('./pages/dashboard/admin/da-home/da-home').then((m) => m.DaHome),
+            }
+        ]
+    },
 ];

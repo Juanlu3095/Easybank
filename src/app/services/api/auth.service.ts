@@ -11,6 +11,9 @@ import { RegisterData } from '../../contracts/forms/register-data';
   providedIn: 'root',
 })
 export class AuthService {
+
+  // returning vs exposing observable in angular services for login
+  // https://stackoverflow.com/questions/54709109/returning-vs-exposing-observable-in-angular-services
   
   private apiendpoint = environment.apiEndPoint;
   private httpclient = inject(HttpClient);
@@ -39,5 +42,13 @@ export class AuthService {
       `${this.apiendpoint}/auth/register`,
       registerForm
     );
+  }
+
+  /**
+   * Returns the authenticated user's data and a 401 error if credentials from Cookie with JWT are not valid.
+   * @returns {Observable<Apiresponse<AuthenticatedUser>>} The authenticated user's data.
+   */
+  public checkCredentials(): Observable<Apiresponse<AuthenticatedUser>>{
+    return this.httpclient.get<Apiresponse<AuthenticatedUser>>(`${this.apiendpoint}/auth/login`, { withCredentials: true })
   }
 }
