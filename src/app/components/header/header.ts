@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, ElementRef, inject, PLATFORM_ID, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { urlRoutes } from '../../app.routes';
+import { urlRoutes } from '../../routes/app.routes';
 import { isLocale } from '../../contracts/common/locale';
 import { environment } from '../../../environments/environment';
 
@@ -52,7 +52,8 @@ export class Header {
           // this way there is no other way to mistake for other string
           currentPath = fullPath.split(`/${actual_locale}/`)[1] === "" ? '/' : '/' + fullPath.split(`/${actual_locale}/`)[1]
         }
-        const path_in_Array = urlRoutes.find(urlRoute => urlRoute[actual_locale] === currentPath) // Finds route object by current path in browser
+        const routes = Object.values(urlRoutes) // Obtain keys and values from an object
+        const path_in_Array = routes.find(route => route[actual_locale] === currentPath) // Obtain actual route in urlRoutes
         if(path_in_Array != undefined) {
           const targetPath = path_in_Array[actual_target_locale]
           // Change path in browser
