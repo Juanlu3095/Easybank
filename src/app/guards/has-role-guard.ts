@@ -35,7 +35,8 @@ export const hasRoleGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state
       // Should redirect to one or another dashboard according to role, and to login page if there is no credentials
       if(clientRole !== allowedRole){
         // Still needs to handle translations
-        return router.createUrlTree(["/", clientRole.toLocaleLowerCase(), "/dashboard"])
+        // For each segment, angular adds a "/"
+        return router.createUrlTree(["/", clientRole.toLocaleLowerCase(), "dashboard"])
       }
 
       return response.data?.role === allowedRole
