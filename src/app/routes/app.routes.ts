@@ -42,7 +42,7 @@ export const urlRoutes = {
 
     clientDashboard: {
         "en": "client/dashboard",
-        "es": "client/panel-de-control"
+        "es": "cliente/panel-de-control"
     },
 
     operationReceipt: {
@@ -92,7 +92,8 @@ export const routes: Routes = [
     {
         path: $localize`:@@dc-home-route:${urlRoutes.clientDashboard.en}`,
         loadComponent: () => import('../components/dashboard-client/dashboard-client').then((m) => m.DashboardClient), // Change this component for aside menu
-        canActivateChild: [hasRoleGuard],
+        // If canActivateChild is used instead, each children object must declare a "data" property.
+        canActivate: [hasRoleGuard],
         data: {
             allowedRole: UserRole.CLIENT
         },
@@ -113,7 +114,7 @@ export const routes: Routes = [
     {
         path: $localize`:@@da-home-route:${urlRoutes.adminDashboard.en}`,
         loadComponent: () => import('../components/dashboard-admin/dashboard-admin').then((m) => m.DashboardAdmin), // Change this component for aside menu
-        canActivateChild: [hasRoleGuard],
+        canActivate: [hasRoleGuard],
         data: {
             allowedRole: UserRole.ADMIN
         },

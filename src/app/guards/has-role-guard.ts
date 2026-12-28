@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { AuthService } from '../services/api/auth.service';
 import { catchError, map, Observable, of } from 'rxjs';
-import { ActivatedRouteSnapshot, CanActivateChildFn, Router, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 
 // https://v20.angular.dev/guide/routing/route-guards
@@ -10,9 +10,9 @@ import { HttpErrorResponse } from '@angular/common/http';
  * Allows to check if logged user has the role from params.
  * @param {ActivatedRouteSnapshot} route The route properties in app.routes.
  * @param {RouterStateSnapshot} state The router current state.
- * @returns {Observable<boolean>}
+ * @returns {Observable<boolean | UrlTree>}
  */
-export const hasRoleGuard: CanActivateChildFn = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> => {
+export const hasRoleGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> => {
   const authService = inject(AuthService)
   const router = inject(Router)
   const allowedRole = route.data?.["allowedRole"] ?? null;
@@ -25,10 +25,17 @@ export const hasRoleGuard: CanActivateChildFn = (route: ActivatedRouteSnapshot, 
     map((response) => {
       const clientRole = response.data?.role // data? means data can be null
 
+      if(clientRole == null || clientRole == undefined){
+        // https://juri.dev/blog/2018/11/better-route-guard-redirects/
+        // UrlTree adds prioritization to parent route, in other words, in case a child fails and parent still don't resolves, it will wait for
+        // the parent.
+        return router.createUrlTree(["/login"])
+      }
+
       // Should redirect to one or another dashboard according to role, and to login page if there is no credentials
       if(clientRole !== allowedRole){
         // Still needs to handle translations
-        router.navigateByUrl(`/${clientRole.toLowerCase()}/dashboard`)
+        return router.createUrlTree(["/", clientRole.toLocaleLowerCase(), "/dashboard"])
       }
 
       return response.data?.role === allowedRole
@@ -36,7 +43,7 @@ export const hasRoleGuard: CanActivateChildFn = (route: ActivatedRouteSnapshot, 
     catchError((error: HttpErrorResponse) => {
       // When there is no JWT cookie
       if(error.status === 401){
-        router.navigateByUrl("/login")
+        return of(router.createUrlTree(["/login"]));
       }
       return of(false)
     })

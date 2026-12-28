@@ -16,6 +16,8 @@ We have also "routes" which contains routes list using urlRoutes from before for
 to allow or not access to each page. "data" is used to pass a variable to guard function. For example, instead of using "hasRoleGuard(UserRole.CLIENT)"
 we can use the function reference and pass the variable throught "data". This way you can use that variable in guard with route.data.
 
+Translated urls to spanish are in locale/messages.es.xlf.
+
 ### app.routes.server.ts
 
 In the other hand we have app.routes.server which is used to indicate the render mode for each page since Angular v18 when using SSR.
