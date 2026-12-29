@@ -6,6 +6,7 @@ import { LoginData } from '../../../../contracts/forms/login-data';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { UserRole } from '../../../../contracts/common/userRole';
+import { ApiresponseErrors } from '../../../../contracts/common/apiresponseErrors';
 
 @Component({
   selector: 'app-login-form',
@@ -69,6 +70,9 @@ export class LoginForm {
           } else if (error.status === 422){
             this.usercodeError.set(error.error.errors.usercode)
             this.passwordError.set(error.error.errors.password)
+          } else if (error.status === 403){
+            const errorResponse: ApiresponseErrors<undefined> = error.error
+            this.errors.set(errorResponse.detail)
           } else {
             this.errors.set("There is a problem in the system. Please try again later.")
           }

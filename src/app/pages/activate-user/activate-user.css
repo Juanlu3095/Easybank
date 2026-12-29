@@ -1,0 +1,54 @@
+.activation-container{
+    border: 2px solid;
+    border-color: var(--easybank-green);
+    border-radius: 5px;
+    margin: 2rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+h1{
+    font-size: var(--lengthMd3);
+}
+
+h1.title-success{
+    color: var(--easybank-green);
+}
+
+h1.title-error{
+    color: red;
+}
+
+img{
+    width: 80px;
+}
+
+.links{
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+button{
+    width: 7rem;
+    color: white;
+    background-color: var(--easybank-green);
+    border: 1px solid;
+    border-color: var(--easybank-green);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+}
+
+button:hover{
+    color: var(--easybank-green);
+    background-color: white;
+    cursor: pointer;
+}
+
+/* TABLET & DESKTOP */
+@media screen and (min-width: 768px){
+    .activation-container{
+        margin: 5rem;
+        padding: 2rem;
+    }
+}

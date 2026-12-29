@@ -63,7 +63,7 @@ export class RegisterForm {
         formData.repeat_password
       )
       this.authService.register(registerData).subscribe({
-        next: (response) => {
+        next: () => {
           // Close modal showing we are awaiting for API response
           this.awaitingResponse.set(false);
           // Show successful register message

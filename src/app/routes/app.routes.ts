@@ -37,6 +37,11 @@ export const urlRoutes = {
         "en": "register",
         "es": "registro"
     },
+
+    activateUser: {
+        "en": "activate-user/:code",
+        "es": "activar-usuario/:code"
+    },
     
     // DASHBOARD CLIENT
 
@@ -85,6 +90,10 @@ export const routes: Routes = [
     {
         path: $localize`:@@register-route:${urlRoutes.register.en}`,
         loadComponent: () => import('../pages/register/register').then((m) => m.Register)
+    },
+    {
+        path: $localize`:@@activateUser-route:${urlRoutes.activateUser.en}`,
+        loadComponent: () => import('../pages/activate-user/activate-user').then((m) => m.ActivateUser)
     },
 
     // DASHBOARD CLIENT
