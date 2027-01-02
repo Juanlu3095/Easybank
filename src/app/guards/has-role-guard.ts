@@ -32,6 +32,11 @@ export const hasRoleGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state
         return router.createUrlTree(["/login"])
       }
 
+      // Saves user information in session storage when user has credentials. This way, the app will have access to user's data
+      // after closing window as long as credentials don't expire.
+      // There is only need for this ONLY if user is allowed to access any dashboard, client or admin.
+      sessionStorage.setItem("_easy_user", JSON.stringify(response.data))
+
       // Should redirect to one or another dashboard according to role, and to login page if there is no credentials
       if(clientRole !== allowedRole){
         // Still needs to handle translations

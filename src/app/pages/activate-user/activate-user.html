@@ -1,11 +1,11 @@
 <main>
     <div class="activation-container">
         @if(resultActivation()){
-            <img src="/icon/ok.png">
+            <img src="/icon/ok.png" alt="icon-success">
             <h1 class="title-success">User activation successful!</h1>
             <p>Your user account has been enabled! Now you can proceed to login:</p>
         } @else {
-            <img src="/icon/error.png">
+            <img src="/icon/error.png" alt="icon-error">
             <h1 class="title-error">User activation error</h1>
             <p>{{ errorActivation() }}</p>
         }
